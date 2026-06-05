@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ahmed & Arwa — Engagement Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;500&family=Jost:wght@200;300;400;500&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet"/>
+
+<style>
+:root{
+  --black:#0a0a0a;
+  --white:#fefcf7;
+  --gold:#c9a84c;
+  --gold-light:#e8c97a;
+  --text:#fefcf7;
+  --text-muted:rgba(254,252,247,0.7);
+  --text-dim:rgba(254,252,247,0.4);
+  --ease:cubic-bezier(.4,0,.2,1);
+  --spring:cubic-bezier(.2,1.2,.4,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Jost',sans-serif;
+  background:var(--black);
+  color:var(--text);
+  overflow:hidden;
+  min-height:100vh;
+  cursor:default;
+}
+body.open{overflow-y:auto;overflow-x:hidden}
+
+/* ─── CLASSIC EUROPEAN HALL BACKGROUND ─── */
+#bg-image {
+  position:fixed;
+  inset:0;
+  z-index:0;
+  /* اللينك المباشر لصورة القصر الفخمة بتاعتك */
+  background-image: url('https://i.pinimg.com/736x/66/d1/64/66d1642950757955bca167ec2da35498.jpg'); 
+  background-size: cover;
+  background-position: center;
+}
+
+#bg-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(15, 10, 8, 0.75) 0%, rgba(5, 5, 5, 0.95) 100%);
+}
+
+/* ─── LOCK OVERLAY ─── */
+#lock{
+  position:fixed;
+  inset:0;
+  z-index:200;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  transition:opacity 1.2s var(--ease),transform 1.2s var(--ease);
+}
+#lock.out{opacity:0;transform:scale(1.1);pointer-events:none}
+
+.lock-eyebrow{
+  font-family:'Cinzel',serif;
+  font-size:clamp(.6rem,1.8vw,.75rem);
+  letter-spacing:.35em;
+  color:var(--gold);
+  text-transform:uppercase;
+  margin-bottom:44px;
+  opacity:.9;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+
+/* ─── PNG ENVELOPE (TRANSPARENT) ─── */
+.env{
+  position:relative;
+  width:min(400px,90vw);
+  cursor:pointer;
+  transition: transform 0.5s var(--ease), opacity 0.8s var(--ease);
+}
+
+.real-env-img {
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,0.8));
+  transition: transform 0.4s var(--ease), filter 0.4s var(--ease);
+}
+
+.env:hover .real-env-img {
+  transform: translateY(-8px) scale(1.02);
+  filter: drop-shadow(0 30px 45px rgba(0,0,0,1));
+}
+
+.env.opened {
+  transform: scale(1.15) translateY(-20px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lock-hint{
+  margin-top:40px;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-family:'Jost',sans-serif;font-weight:300;
+  font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold-light);
+  animation:breathe 2.8s ease-in-out infinite;
+  transition:opacity .4s;
+}
+.lock-hint.gone{opacity:0;pointer-events:none}
+.hint-line{
+  width:1px;height:40px;
+  background:linear-gradient(to bottom,var(--gold),transparent);
+  animation:linedrop 2.8s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes linedrop{0%,100%{transform:scaleY(1);transform-origin:top}50%{transform:scaleY(1.2);transform-origin:top}}
+
+/* ─── MAIN PAGE ─── */
+main{position:relative;z-index:2}
+
+#hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:80px 24px;
+  position:relative;
+}
+
+.hero-tag{
+  font-family:'Cinzel',serif;
+  font-size:clamp(.58rem,1.5vw,.68rem);
+  letter-spacing:.4em;
+  color:var(--gold);
+  text-transform:uppercase;
+  margin-bottom:36px;
+  opacity:0;
+  transform:translateY(12px);
+  transition:opacity .8s var(--ease) .1s,transform .8s var(--ease) .1s;
+}
+.hero-tag.on{opacity:.9;transform:translateY(0)}
+
+.hero-names{
+  font-family:'Aref Ruqaa',serif;
+  font-size:clamp(3.5rem,15vw,8.5rem);
+  font-weight:400;
+  line-height:.95;
+  color:var(--white);
+  opacity:0;
+  transform:translateY(40px) scale(.97);
+  transition:opacity 1.2s var(--ease) .3s,transform 1.2s var(--spring) .3s;
+  text-shadow:0 5px 30px rgba(0,0,0,0.8), 0 0 80px rgba(201,168,76,.3);
+}
+.hero-names.on{opacity:1;transform:translateY(0) scale(1)}
+.hero-amp{color:var(--gold);font-size:.55em;display:inline-block;margin:0 10px;vertical-align:middle}
+
+.hero-date-wrap{
+  margin-top:28px;
+  display:flex;align-items:center;gap:16px;
+  opacity:0;transform:translateY(20px);
+  transition:opacity .9s var(--ease) .7s,transform .9s var(--ease) .7s;
+}
+.hero-date-wrap.on{opacity:1;transform:translateY(0)}
+.hero-line{flex:1;max-width:80px;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.6),transparent)}
+.hero-date{
+  font-family:'Cinzel',serif;
+  font-size:clamp(.7rem,2vw,.88rem);
+  letter-spacing:.22em;
+  color:var(--white);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+
+.hero-scroll{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--text-muted);
+  opacity:0;transition:opacity 1s var(--ease) 1.4s;
+  animation:scrollpulse 2.4s ease-in-out infinite;
+}
+.hero-scroll.on{opacity:1}
+.scroll-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.8}
+@keyframes scrollpulse{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ─── SECTIONS ─── */
+.block{
+  position:relative;z-index:2;
+  padding:100px 24px;
+  border-top:1px solid rgba(201,168,76,.1);
+}
+.block-inner{
+  max-width:640px;
+  margin:0 auto;
+  text-align:center;
+}
+
+.r{
+  opacity:0;transform:translateY(44px);
+  transition:opacity .95s var(--ease),transform .95s var(--ease);
+}
+.r.on{opacity:1;transform:translateY(0)}
+.r.d1{transition-delay:.12s}.r.d2{transition-delay:.24s}
+.r.d3{transition-delay:.36s}.r.d4{transition-delay:.48s}
+
+.chip{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(201,168,76,.4);
+  border-radius:50px;
+  padding:5px 18px;
+  font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--gold);
+  background:rgba(201,168,76,.1);
+  margin-bottom:22px;
+  backdrop-filter: blur(4px);
+}
+.chip-dot{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.9}
+
+.sec-h{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.2rem,7vw,3.8rem);
+  font-weight:300;
+  line-height:1.15;
+  color:var(--white);
+  margin-bottom:20px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+.sec-h em{color:var(--gold);font-style:italic}
+
+.sec-p{
+  font-size:clamp(.9rem,2.5vw,1.05rem);
+  font-weight:300;
+  color:var(--white);
+  line-height:1.95;
+  max-width:480px;
+  margin:0 auto;
+  text-shadow: 0 1px 5px rgba(0,0,0,0.8);
+}
+
+.rule{
+  display:flex;align-items:center;gap:14px;
+  margin:32px auto;max-width:220px;
+}
+.rule-l{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.5))}
+.rule-r{flex:1;height:1px;background:linear-gradient(90deg,rgba(201,168,76,.5),transparent)}
+.rule-icon{font-size:.9rem;color:var(--gold);opacity:.8}
+
+/* ─── COUNTDOWN ─── */
+.cd-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+  margin-top:44px;
+}
+.cd-card{
+  border:1px solid rgba(201,168,76,.25);
+  border-radius:16px;
+  padding:28px 8px 22px;
+  background:rgba(10,10,10,.5);
+  backdrop-filter:blur(12px);
+  position:relative;overflow:hidden;
+  transition:border-color .3s,background .3s;
+}
+.cd-card:hover{border-color:rgba(201,168,76,.4);background:rgba(10,10,10,.7)}
+.cd-card::after{
+  content:'';position:absolute;top:0;left:20%;right:20%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.cd-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.2rem,7vw,3.5rem);
+  font-weight:300;color:var(--gold-light);
+  display:block;line-height:1;
+  transition:transform .2s var(--ease);
+}
+.cd-n.pop{animation:numpop .25s var(--spring)}
+@keyframes numpop{0%{transform:scale(1.2);opacity:.5}100%{transform:scale(1);opacity:1}}
+.cd-l{
+  font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--text-muted);display:block;margin-top:10px;
+}
+
+/* ─── LOCATION ─── */
+.venue-box{
+  margin-top:44px;
+  border:1px solid rgba(201,168,76,.25);
+  border-radius:20px;
+  padding:40px 32px;
+  background:rgba(10,10,10,.5);
+  backdrop-filter:blur(12px);
+  position:relative;overflow:hidden;
+}
+.venue-box::before{
+  content:'';position:absolute;inset:8px;
+  border:1px solid rgba(201,168,76,.15);
+  border-radius:14px;pointer-events:none;
+}
+.venue-icon{font-size:1.8rem;display:block;margin-bottom:16px;opacity:.9}
+.venue-name{
+  font-family:'Aref Ruqaa',serif;
+  font-size:clamp(1.6rem,4vw,2.2rem);
+  color:var(--gold-light);margin-bottom:8px;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+.venue-addr{font-size:1rem;color:var(--white);line-height:2;font-weight:300}
+
+.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.pill{
+  display:flex;align-items:center;gap:7px;
+  border:1px solid rgba(201,168,76,.3);
+  border-radius:50px;padding:8px 18px;
+  font-size:.78rem;letter-spacing:.06em;
+  color:var(--gold);font-weight:400;
+  background:rgba(10,10,10,.6);
+  backdrop-filter: blur(5px);
+}
+
+.map-frame{
+  margin-top:28px;border-radius:16px;overflow:hidden;
+  border:1px solid rgba(201,168,76,.25);
+  position:relative;
+}
+.map-frame iframe{width:100%;height:260px;border:none;display:block;filter:saturate(.8) contrast(1.1) brightness(.9)}
+.map-tag{
+  position:absolute;top:12px;right:12px;
+  background:rgba(10,10,10,.85);
+  border:1px solid rgba(201,168,76,.35);
+  border-radius:50px;padding:5px 14px;
+  font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--gold);pointer-events:none;
+  backdrop-filter:blur(6px);
+}
+
+/* ─── INVITE TEXT ─── */
+.invite-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.15rem,3.5vw,1.5rem);
+  font-style:italic;font-weight:300;
+  color:var(--white);
+  line-height:2;
+  padding:28px 32px;
+  border-left:2px solid rgba(201,168,76,.45);
+  text-align:left;
+  margin-bottom:40px;
+  position:relative;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+  background: linear-gradient(90deg, rgba(10,10,10,0.4), transparent);
+}
+.invite-quote::before{
+  content:'"';
+  position:absolute;top:-10px;left:16px;
+  font-size:4rem;font-family:'Cormorant Garamond',serif;
+  color:rgba(201,168,76,.4);line-height:1;
+}
+
+/* ─── RSVP ─── */
+.rsvp-card{
+  border:1px solid rgba(201,168,76,.25);
+  border-radius:22px;padding:44px 36px;
+  background:rgba(10,10,10,.5);
+  backdrop-filter:blur(12px);
+  text-align:left;
+}
+
+.rsvp-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.6rem,5vw,2.4rem);
+  font-weight:300;color:var(--white);
+  margin-bottom:6px;
+}
+.rsvp-title em{color:var(--gold);font-style:italic}
+.rsvp-sub{font-size:.82rem;color:var(--text-muted);letter-spacing:.08em;margin-bottom:34px;font-weight:300}
+
+.fg{margin-bottom:20px}
+.fl{
+  display:block;font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);font-weight:500;margin-bottom:9px;
+}
+.fi,.fs{
+  width:100%;background:rgba(10,10,10,.6);
+  border:1px solid rgba(201,168,76,.3);border-radius:11px;
+  padding:14px 18px;color:var(--white);
+  font-family:'Jost',sans-serif;font-size:.95rem;font-weight:300;
+  outline:none;
+  transition:border-color .3s,box-shadow .3s,background .3s;
+  -webkit-appearance:none;appearance:none;
+}
+.fi::placeholder{color:rgba(254,252,247,.3)}
+.fi:focus,.fs:focus{
+  border-color:rgba(201,168,76,.65);
+  box-shadow:0 0 0 3px rgba(201,168,76,.15);
+  background:rgba(201,168,76,.2);
+}
+.fs{
+  cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a84c' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 16px center;
+  padding-right:40px;
+}
+.fs option{background:#131208;color:var(--white)}
+
+.btn-send{
+  width:100%;padding:16px 24px;
+  background:linear-gradient(135deg,#8b6515 0%,var(--gold) 50%,var(--gold-light) 100%);
+  background-size:200% 200%;background-position:100% 100%;
+  border:none;border-radius:13px;
+  color:var(--black);font-family:'Cinzel',serif;
+  font-size:.82rem;letter-spacing:.2em;
+  cursor:pointer;margin-top:10px;
+  transition:background-position .5s var(--ease),transform .2s,box-shadow .3s;
+  box-shadow:0 4px 24px rgba(201,168,76,.3);
+  position:relative;overflow:hidden;
+  font-weight:bold;
+}
+.btn-send::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);
+  transform:translateX(-130%);transition:transform .7s ease;
+}
+.btn-send:hover{background-position:0% 0%;transform:translateY(-2px);box-shadow:0 8px 36px rgba(201,168,76,.45)}
+.btn-send:hover::after{transform:translateX(130%)}
+.btn-send:active{transform:scale(.98) translateY(0)}
+
+.rsvp-ok{display:none;flex-direction:column;align-items:center;gap:16px;padding:20px 0;text-align:center}
+.rsvp-ok.on{display:flex}
+.ok-ring{
+  width:72px;height:72px;border-radius:50%;
+  border:1px solid rgba(201,168,76,.5);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;
+  animation:ringpop .6s var(--spring);
+}
+@keyframes ringpop{0%{transform:scale(0) rotate(-20deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.ok-h{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;color:var(--gold-light)}
+.ok-p{font-size:.88rem;color:var(--text-muted);line-height:2;font-weight:300;max-width:300px}
+
+.shake{animation:shk .4s ease}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+footer{
+  position:relative;z-index:2;
+  text-align:center;padding:64px 24px 80px;
+  border-top:1px solid rgba(201,168,76,.15);
+}
+.foot-names{
+  font-family:'Aref Ruqaa',serif;
+  font-size:clamp(1.6rem,5vw,2.6rem);
+  color:rgba(201,168,76,.8);margin-bottom:12px;
+}
+.foot-names span{color:rgba(201,168,76,.45);font-size:.7em;margin:0 12px}
+.foot-sub{font-size:.65rem;letter-spacing:.28em;text-transform:uppercase;color:var(--text-dim)}
+
+@media(max-width:380px){
+  .cd-grid{grid-template-columns:repeat(2,1fr)}
+  .rsvp-card{padding:28px 20px}
+}
+</style>
+</head>
+<body>
+
+<div id="bg-image"></div>
+
+<div id="lock">
+  <p class="lock-eyebrow">You are cordially invited</p>
+
+  <div class="env" id="env" role="button" tabindex="0" aria-label="Open the invitation">
+    <img src="https://i.postimg.cc/rm9htjJC/3994dfab255e33f6b986dd5ac7101d92.png" alt="Vintage Kraft Envelope" class="real-env-img" />
+  </div>
+
+  <div class="lock-hint" id="lockHint">
+    <span style="font-size:.65rem;letter-spacing:.25em;text-transform:uppercase">tap to open</span>
+    <div class="hint-line"></div>
+  </div>
+</div>
+
+<main>
+
+  <section id="hero">
+    <p class="hero-tag" id="hTag">— an engagement celebration —</p>
+    <h1 class="hero-names" id="hNames">
+      أحمد <span class="hero-amp">&</span> أروى
+    </h1>
+    <div class="hero-date-wrap" id="hDate">
+      <div class="hero-line"></div>
+      <span class="hero-date">July 24 · 2026</span>
+      <div class="hero-line"></div>
+    </div>
+    <div class="hero-scroll" id="hScroll">
+      <div class="scroll-dot"></div>
+      <span>scroll</span>
+    </div>
+  </section>
+
+  <div class="block">
+    <div class="block-inner">
+      <span class="chip r"><div class="chip-dot"></div>Counting down<div class="chip-dot"></div></span>
+      <h2 class="sec-h r d1">The big day is <em>almost here</em></h2>
+      <p class="sec-p r d2">Every second brings us closer to our special day. We can barely wait to celebrate with you.</p>
+
+      <div class="cd-grid r d2">
+        <div class="cd-card"><span class="cd-n" id="cd-d">00</span><span class="cd-l">days</span></div>
+        <div class="cd-card"><span class="cd-n" id="cd-h">00</span><span class="cd-l">hours</span></div>
+        <div class="cd-card"><span class="cd-n" id="cd-m">00</span><span class="cd-l">minutes</span></div>
+        <div class="cd-card"><span class="cd-n" id="cd-s">00</span><span class="cd-l">seconds</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-inner">
+      <span class="chip r"><div class="chip-dot"></div>Where & when<div class="chip-dot"></div></span>
+      <h2 class="sec-h r d1">Mark your <em>calendar</em></h2>
+      <p class="sec-p r d2">We've chosen a beautiful venue that matches the magic of the occasion — see you there.</p>
+
+      <div class="venue-box r d2">
+        <span class="venue-icon">🏛️</span>
+        <h3 class="venue-name">نادي المهندسين بالإسكندرية</h3>
+        <p class="venue-addr">Saba Pasha, Seafront Road<br/>Alexandria, Egypt</p>
+        <div class="pills">
+          <div class="pill">📅 Friday, July 24 · 2026</div>
+          <div class="pill">🕖 7:00 PM</div>
+        </div>
+      </div>
+
+      <div class="map-frame r d3">
+        <span class="map-tag">📍 Venue</span>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3412.222718304222!2d29.94883441514339!3d31.24294008146206!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f5c4f2e519e953%3A0x6bcfdcb1c5b81de3!2sEngineers%20Syndicate%20Club!5e0!3m2!1sen!2seg!4v1700000000000!5m2!1sen!2seg"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Venue location"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-inner">
+      <span class="chip r"><div class="chip-dot"></div>RSVP<div class="chip-dot"></div></span>
+      <h2 class="sec-h r d1">Will you <em>join us?</em></h2>
+
+      <div class="invite-quote r d2">
+        Two souls, one love story. We'd be honoured to have you witness our engagement — your presence is the greatest gift.
+      </div>
+
+      <div class="rsvp-card r d3">
+        <h3 class="rsvp-title">تأكيد الحضور</h3>
+        <p class="rsvp-sub">Kindly respond by July 10th · 2026</p>
+
+        <div id="rsvpForm">
+          <div class="fg">
+            <label class="fl" for="gName">Your name</label>
+            <input class="fi" type="text" id="gName" placeholder="Enter your full name…" autocomplete="name"/>
+          </div>
+          <div class="fg">
+            <label class="fl" for="gAtt">Attendance</label>
+            <select class="fs" id="gAtt">
+              <option value="" disabled selected>Select…</option>
+              <option value="yes">أكيد جايين إن شاء الله 🎉</option>
+              <option value="no">مش هقدر للأسف 😔</option>
+            </select>
+          </div>
+          <button class="btn-send" id="btnSend">CONFIRM ATTENDANCE</button>
+        </div>
+
+        <div class="rsvp-ok" id="rsvpOk">
+          <div class="ok-ring">🌿</div>
+          <p class="ok-h">Thank you!</p>
+          <p class="ok-p" id="okMsg">Your response has been received.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="rule" style="margin:0 auto 28px">
+    <div class="rule-l"></div><span class="rule-icon">❧</span><div class="rule-r"></div>
+  </div>
+  <p class="foot-names">أحمد <span>&</span> أروى</p>
+  <p class="foot-sub" style="margin-top:10px">Together forever · July 2026</p>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════
+   IMAGE ENVELOPE OPEN LOGIC
+   ═══════════════════════════════════════════════ */
+const envEl   = document.getElementById('env');
+const lockEl  = document.getElementById('lock');
+const lockHnt = document.getElementById('lockHint');
+let opened=false;
+
+function openEnv(){
+  if(opened)return;opened=true;
+  
+  envEl.classList.add('opened');
+  lockHnt.classList.add('gone');
+  
+  setTimeout(()=>{
+    lockEl.classList.add('out');
+    document.body.classList.add('open');
+    setTimeout(()=>{
+      lockEl.style.display='none';
+      document.getElementById('hTag').classList.add('on');
+      document.getElementById('hNames').classList.add('on');
+      document.getElementById('hDate').classList.add('on');
+      document.getElementById('hScroll').classList.add('on');
+    },900);
+  },800);
+}
+
+envEl.addEventListener('click',openEnv);
+envEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')openEnv()});
+
+/* ═══════════════════════════════════════════════
+   SCROLL REVEAL
+   ═══════════════════════════════════════════════ */
+const revEls=document.querySelectorAll('.r');
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}});
+},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+revEls.forEach(el=>io.observe(el));
+
+/* ═══════════════════════════════════════════════
+   COUNTDOWN TIMER
+   ═══════════════════════════════════════════════ */
+const TARGET = new Date('2026-07-24T19:00:00+03:00').getTime();
+const $d=document.getElementById('cd-d');
+const $h=document.getElementById('cd-h');
+const $m=document.getElementById('cd-m');
+const $s=document.getElementById('cd-s');
+
+function pad(n){return String(n).padStart(2,'0')}
+function pop(el,val){
+  const s=pad(val);
+  if(el.textContent!==s){
+    el.textContent=s;
+    el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');
+  }
+}
+function tick(){
+  const diff=Math.max(0,TARGET-Date.now());
+  pop($d,Math.floor(diff/86400000));
+  pop($h,Math.floor(diff%86400000/3600000));
+  pop($m,Math.floor(diff%3600000/60000));
+  pop($s,Math.floor(diff%60000/1000));
+}
+tick();setInterval(tick,1000);
+
+/* ═══════════════════════════════════════════════
+   RSVP
+   ═══════════════════════════════════════════════ */
+document.getElementById('btnSend').addEventListener('click', () => {
+    const name = document.getElementById('gName').value.trim();
+    const att = document.getElementById('gAtt').value;
+    const scriptURL ='https://script.google.com/macros/s/AKfycbzbMhSIizeozUy60L1ytpD5Sm5y_-Uuc7EMDnuR0gn3xvGTeCH7zaCUenIVUSp4PwA/exec' ; // حط اللينك الجديد هنا
+
+    fetch(scriptURL, {
+        method: 'POST',
+        mode: 'no-cors', // دي بتنهي مشاكل الـ CORS
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            GuestName: name,
+            AttendanceStatus: att
+        })
+    })
+    .then(() => {
+        document.getElementById('rsvpForm').style.display = 'none';
+        document.getElementById('rsvpOk').classList.add('on');
+        document.getElementById('okMsg').textContent = 'تم تسجيل حضورك، شكراً لك!';
+    })
+    .catch(error => alert('خطأ في الاتصال، تأكد من الرابط.'));
+});
+</script>
+</body>
+</html>
